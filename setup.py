@@ -21,11 +21,12 @@ testing_extras = [
 docs_extras = [
     'Sphinx >= 1.7.5',
     'pylons-sphinx-themes',
+    'setuptools'
     ]
 
 setup(
     name='WebOb',
-    version='1.8.6',
+    version='1.8.10',
     description="WSGI request and response object",
     long_description=README + '\n\n' + CHANGES,
     classifiers=[
@@ -52,6 +53,9 @@ setup(
     packages=find_packages('src', exclude=['tests']),
     package_dir={'': 'src'},
     python_requires='>=2.7,!=3.0.*,!=3.1.*,!=3.2.*',
+    install_requires=[
+        "legacy-cgi>=2.6; python_version>='3.13'",
+    ],
     zip_safe=True,
     extras_require={
         'testing': testing_extras,
